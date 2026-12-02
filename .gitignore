@@ -1,1 +1,35 @@
-.idea
+# IDE and OS
+.idea/
+.DS_Store
+Thumbs.db
+*~
+
+# Vivado project products
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+
+# Vivado logs and journals
+*.jou
+*.log
+*.str
+*.tmp
+*.backup.jou
+*.backup.log
+*.xpr.lck
+webtalk*
+
+# Generated implementation data
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.vdi
+*.pb
+*.wdf
+*.wpc
+*.rpx
