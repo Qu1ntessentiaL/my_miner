@@ -26,7 +26,14 @@ module div (
     output wire led_d5,
     output wire led_d6,
     output wire led_d7,
-    output wire led_d8
+    output wire led_d8,
+    output wire fan_pwm,
+    input  wire fan1_tach,
+    input  wire fan2_tach,
+    input  wire fan3_tach,
+    input  wire fan4_tach,
+    input  wire fan5_tach,
+    input  wire fan6_tach
 );
 
     // Both oscillators are 40 MHz. Bit N toggles at f/2^(N+1):
@@ -44,5 +51,12 @@ module div (
     assign led_d6 = div_y2[23];
     assign led_d7 = div_y3[24];
     assign led_d8 = div_y3[23];
+
+    // Hold the shared fan PWM low so the pins stay in the design.
+    assign fan_pwm = 1'b0;
+
+    (* dont_touch = "true" *) reg [5:0] fan_tach = 6'd0;
+    always @(posedge clk_y2)
+        fan_tach <= {fan6_tach, fan5_tach, fan4_tach, fan3_tach, fan2_tach, fan1_tach};
 
 endmodule
